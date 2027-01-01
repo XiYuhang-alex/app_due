@@ -9,3 +9,4 @@ Due-*.apk
 # 实验报告与真机照片（只提交到雨课堂，不进仓库）
 *.docx
 report_photos/
+taskshots/
