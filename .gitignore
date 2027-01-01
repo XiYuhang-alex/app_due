@@ -2,3 +2,6 @@
 .vscode/
 .DS_Store
 Thumbs.db
+
+# 本地打包产物（APK 通过 GitHub Release 分发）
+Due-*.apk

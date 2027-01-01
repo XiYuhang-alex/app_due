@@ -1,14 +1,16 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="112" alt="Due 当务 App Icon">
+<img src="assets/icon.svg" width="104" alt="Due 当务 App 图标">
 
 # Due · 当务
 
 **当务之急，趁早做完**
 
-Material 3 风格的待办清单 App · Flutter 真机实现 + 高保真 HTML 原型
+一款把「截止时间」放在第一位的 Material 3 待办清单 App
 
-`Material 3` · `Flutter` · `Android APK` · `390 × 844` · `v1.3.0`
+`Flutter` · `Material 3` · `Android 7.0+` · `v2.0.0`
+
+[下载安装](#-下载安装) · [核心功能](#-核心功能) · [界面预览](#-界面预览) · [技术实现](#-技术实现)
 
 </div>
 
@@ -16,11 +18,11 @@ Material 3 风格的待办清单 App · Flutter 真机实现 + 高保真 HTML �
 
 ## 📱 应用介绍
 
-**Due · 当务** 是一款以「截止时间」为核心的待办清单应用。它不追求堆叠功能，而是帮你回答一个问题：**现在最该做哪件事？**
+**Due · 当务** 只回答一个问题：**现在最该做哪件事？**
 
-列表按截止时间自动排序，时间越近越靠前；同一时刻，重要度高的任务优先。完成的每一件小事都会推进进度环，配合动态日期与每日激励插画，让「趁早做完」变成一种轻量的日常。
+打开 App，首页顶部就是今天的完成进度和最近两条待办；往下是完整清单，按截止时间从近到远排列，同一时刻「极其重要」的任务排在最前。不需要分类、不需要标签、不需要项目——想到什么，一行文字回车就记下，默认今天 22:00 截止。
 
-界面严格对齐 Flutter 官方默认的 Material 3 规范，颜色、文字、形状全部使用 M3 默认 Token，并已用 Flutter 实现为可在真机安装运行的 Android App。
+App 全程无需账号、无需联网即可使用：任务保存在手机本地，提醒由系统在截止前 30 分钟推送。中文、越南语两套完整文案可随时切换，亮色 / 深色主题一键切换，都会记住你的选择。
 
 ---
 
@@ -28,37 +30,32 @@ Material 3 风格的待办清单 App · Flutter 真机实现 + 高保真 HTML �
 
 | 功能 | 说明 |
 |---|---|
-| ⏰ **智能排序** | 按截止日期 + 时间升序，越接近当前时间越靠前；同一时刻重要度「极其」优先 |
-| 📅 **灵活截止时间** | 日期可任选，不局限于当天；列表以「今天 / 明天 / 11月20日」相对展示 |
-| ➕ **快速新增** | 首页输入框回车即建，默认今天 22:00；也可进入完整新增页 |
+| ⏰ **截止时间排序** | 按截止时间升序，越近越靠前；同一时刻「极其重要」优先 |
+| 🎯 **今日待办聚焦** | 首页顶部固定展示最近 2 条未完成，其余收进「还有 N 条未完成」 |
+| ➕ **两种新增方式** | 首页输入框回车即建（默认今天 22:00）；长按「添加」展开高级新增；右下角 **+** 进入完整新增页 |
+| 📅 **任意截止时间** | 日期与时间自由选择，列表用「今天 / 明天 / 后天 / 11月20日」表达；早于当前的时间会被拦截并提示 |
+| 🔔 **本地提醒** | 截止前 **30 分钟** 推送通知，离线可用；任务完成或删除时自动取消对应提醒 |
+| 🌐 **中 / 越双语** | 全 App 文案、日期、星期、日期选择器随语言切换，选择结果本地记忆；首次启动跟随系统语言 |
+| 🌗 **亮 / 暗主题** | 右上角一键切换，重启后保持 |
+| 🌤 **每日激励语** | 首页插画下方每天一句；中文走网络获取并缓存当天结果，失败或离线自动回退本地语料，越南语使用本地语料 |
+| 📊 **完成进度** | 环形进度 + 百分比 + 三张插画随完成度切换，全部完成时展示庆祝卡片 |
 | 🗂 **三段筛选** | 全部 / 已完成 / 未完成，切换时列表淡入替换 |
-| 📊 **完成进度** | 进度环 + 百分比随任务状态实时更新 |
-| 📝 **任务详情** | 查看截止时间、重要度、提醒、状态，一键标记完成 |
-| 🗑 **删除任务** | 详情页删除，二次确认后从列表移除 |
-| 💾 **数据持久化** | 基于 `shared_preferences` 本地存储，关闭 App 后任务与完成状态不丢失 |
-
-> 删除与持久化为 Flutter 版功能；HTML 原型用于视觉与动效演示。
+| 💾 **本地存储** | 基于 `shared_preferences` 持久化，杀进程、重启手机后数据不丢 |
 
 ---
 
-## 🎬 动画设计
-
-原型实现了三类 Material 动画，全部可在浏览器中直接体验：
-
-1. **Hero 共享元素**：点击任务卡，重要度徽章从 40×40 飞到详情页并放大到 96×96（300ms / emphasizedDecelerate），返回时原路缩小。
-2. **AnimatedSwitcher**：切换筛选时列表整体淡出、新列表上移 8px 淡入（220ms）；勾选框的勾选图标缩放替换（160ms）。
-3. **隐式动画**：完成任务时卡片底色、文字、删除线、色条同时过渡（220ms）；进度环平滑变化（600ms）。
-
----
-
-## 🖼 界面展示
+## 🖼 界面预览
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><img src="screenshots/phone-home.png" width="100%" alt="首页"><br><sub><b>首页 · 进度与排序</b></sub></td>
-    <td align="center" width="25%"><img src="screenshots/phone-add.png" width="100%" alt="新增待办"><br><sub><b>新增待办 · 任选日期</b></sub></td>
-    <td align="center" width="25%"><img src="screenshots/phone-detail.png" width="100%" alt="待办详情"><br><sub><b>待办详情 · Hero</b></sub></td>
-    <td align="center" width="25%"><img src="screenshots/phone-done.png" width="100%" alt="已完成筛选"><br><sub><b>筛选 · 已完成</b></sub></td>
+    <td align="center" width="33%"><img src="screenshots/01-home-zh.png" width="100%" alt="首页"><br><sub><b>首页 · 进度 / 今日待办 / 排序</b></sub></td>
+    <td align="center" width="33%"><img src="screenshots/02-add-zh.png" width="100%" alt="新增待办"><br><sub><b>新增待办 · 任意日期与提醒</b></sub></td>
+    <td align="center" width="33%"><img src="screenshots/03-detail-zh.png" width="100%" alt="待办详情"><br><sub><b>待办详情 · 状态与删除</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="screenshots/04-home-dark-zh.png" width="100%" alt="深色模式"><br><sub><b>深色模式</b></sub></td>
+    <td align="center" width="33%"><img src="screenshots/05-home-vi.png" width="100%" alt="越南语首页"><br><sub><b>越南语 · 首页</b></sub></td>
+    <td align="center" width="33%"><img src="screenshots/06-add-vi.png" width="100%" alt="越南语新增页"><br><sub><b>越南语 · 新增待办</b></sub></td>
   </tr>
 </table>
 
@@ -66,66 +63,70 @@ Material 3 风格的待办清单 App · Flutter 真机实现 + 高保真 HTML �
 
 ---
 
-## 📲 安装到手机
+## 📲 下载安装
+
+<div align="center">
+
+<img src="assets/qr-download.png" width="190" alt="扫码下载 APK">
+
+**手机扫码即可下载安装**
+
+或直接打开：[Due-v2.0.0.apk（GitHub Release）](https://github.com/XiYuhang-alex/app_due/releases/latest/download/Due-v2.0.0.apk)
+
+</div>
 
 | 项目 | 说明 |
 |---|---|
-| 安装包 | [`Due-v1.3.0.apk`](Due-v1.3.0.apk)（约 50 MB，含 arm64 / arm / x64，Android 5.0+） |
-| 直接下载 | https://github.com/XiYuhang-alex/app_due/raw/main/Due-v1.3.0.apk |
-| 安装方式 | 手机浏览器打开上面的链接下载，或在电脑端 `adb install -r Due-v1.3.0.apk` |
+| 版本 | `v2.0.0`（versionCode 4） |
+| 大小 | 约 56 MB（含 arm64 / arm / x64，通用包） |
 | 包名 | `com.xiyuhang.due_app` |
+| 系统要求 | Android 7.0（API 24）及以上 |
+| 签名 | debug keystore（课程演示用，请勿用于正式分发） |
 
-> 首次安装需在系统设置中允许「安装未知来源应用」。APK 使用 debug 签名，仅供课程演示，请勿用于正式分发。
+**安装步骤**
+
+1. 手机浏览器 / 微信扫一扫打开下载链接，等待 APK 下载完成；
+2. 点击安装，如提示「未知来源应用」请在系统设置中允许当前浏览器安装应用；
+3. 首次启动会申请通知权限，允许后才能在截止前 30 分钟收到提醒；
+4. 电脑端也可直接 `adb install -r Due-v2.0.0.apk`。
 
 ---
 
-## 🎨 设计规格
+## 🛠 技术实现
 
-| 项目 | 取值（Material 3 默认） |
+| 项目 | 选型 |
 |---|---|
-| 主色 Primary | `#6750A4` |
-| 表面 Surface | `#FEF7FF` / 卡片 `#F7F2FA` |
-| 文字 | `#1D1B20` / 次级 `#49454F` / 占位 `#79747E` |
-| 错误色 | `#B3261E` |
-| 圆角 | 按钮/输入框 20 / 4，卡片 12，弹层 28 |
-| 字体 | bodyLarge 16/24，titleLarge 22/28，labelLarge 14/20 |
-| 组件 | AppBar 56、FAB 56、Chip 26（紧凑版）、Switch 52×32 |
+| 框架 | Flutter 3（Dart 3），单文件 `lib/main.dart` 约 2700 行 |
+| 设计规范 | Material 3（`ColorScheme.fromSeed(#6750A4)`、M3 默认圆角与字体层级） |
+| 国际化 | 自建 `AppLocalizations` + `AppLocalizationsDelegate`，内置 `zh` / `vi` 两套字典，运行期按 `Locale` 取词 |
+| 本地存储 | `shared_preferences`：任务 `due.tasks.v1`、分类 `due.categories.v1`、语言 `due-locale`、主题 `due-theme`、每日激励语缓存 `due-quote-<lang>-<date>` |
+| 本地通知 | `flutter_local_notifications` + `timezone`，按截止时间提前 30 分钟精确调度；完成 / 删除 / 取消完成时同步取消或重建 |
+| 网络 | `dart:io HttpClient` 请求一言 API（4s 连接 / 5s 响应超时），失败静默回退本地语料，不阻塞界面 |
+| 测试 | `flutter_test` 组件测试（首页空列表渲染、详情页删除二次确认）+ `flutter analyze` 零告警 |
 
-> 完整参数表见 [全局组件样式参数说明.md](全局组件样式参数说明.md)。
+**权限说明**（`AndroidManifest.xml`）
+
+| 权限 | 用途 |
+|---|---|
+| `POST_NOTIFICATIONS` | Android 13+ 发送提醒通知 |
+| `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` | 到点准时提醒，避免被系统延迟 |
+| `RECEIVE_BOOT_COMPLETED` | 重启后恢复定时提醒 |
+| `INTERNET` | 获取每日激励语（失败不影响使用） |
+| `VIBRATE` | 通知震动 |
 
 ---
 
-## 🚀 快速开始
-
-### Flutter 版（真机 App）
+## 🚀 本地运行
 
 ```bash
 cd due_app
 flutter pub get
-flutter run              # 连接手机后直接运行
-flutter build apk --release
+flutter run                  # 连接手机后调试运行
+flutter build apk --release  # 打包 release APK
+flutter test                 # 运行组件测试
 ```
 
-> 工程如放在含中文的路径下，Android 构建会因 AOT 快照器无法读取非 ASCII 路径而失败，建议将工程放到纯英文路径（如 `C:\dev\due_app`）再构建。
-
-### HTML 原型（无需环境）
-
-```bash
-# 方式一：双击 todo_prototype.html
-
-# 方式二：本地服务器（推荐）
-python -m http.server 8123
-# 浏览器访问 http://127.0.0.1:8123/todo_prototype.html
-```
-
-演示参数（用于截图 / 演示指定页面）：
-
-```
-?shot=1                 仅显示 App 画面，去掉外框
-?filter=done            以「已完成」筛选打开
-?screen=add             直接打开新增页
-?screen=detail&id=t2    直接打开指定任务详情
-```
+> 若工程位于含中文的路径下，release 构建的 AOT 快照器可能读取失败，可先将 `due_app` 复制到纯英文路径（如 `C:\dev\due_app`）再构建。
 
 ---
 
@@ -133,57 +134,42 @@ python -m http.server 8123
 
 ```
 app_due/
-├── due_app/                   # Flutter 工程（lib/main.dart 单文件实现）
-├── Due-v1.3.0.apk             # Android 安装包
-├── todo_prototype.html        # 单文件可运行原型
-├── 全局组件样式参数说明.md     # 组件 / 动画 / Flutter 落地参数
-├── screenshots/               # 界面截图（真机 + 原型）
+├── due_app/                    # Flutter 工程
+│   ├── lib/main.dart           # 全部界面、状态、i18n、通知与存储逻辑
+│   ├── test/widget_test.dart   # 组件测试
+│   ├── assets/                 # 首页插画
+│   └── android/                # Android 工程与权限配置
+├── screenshots/                # 真机截图（中文 / 越南语 / 深色）
 ├── assets/
-│   ├── icon.svg               # 应用图标
-│   └── qr-download.png        # APK 下载二维码
+│   ├── icon.svg                # 应用图标
+│   └── qr-download.png         # APK 下载二维码
 └── README.md
 ```
 
 ---
 
-## 📲 扫码下载
-
-<div align="center">
-
-<img src="assets/qr-download.png" width="180" alt="扫码下载 APK">
-
-扫描二维码，直接在手机上下载 Android 安装包（`Due-v1.3.0.apk`）。
-
-**仓库地址：** https://github.com/XiYuhang-alex/app_due
-
-</div>
-
----
-
 ## 🗓 版本记录
 
+**v2.0.0** — 期末版本
+- 新增中 / 越双语：全量文案、日期、日期选择器、通知内容本地化，支持应用内切换与记忆
+- 新增本地提醒：截止前 30 分钟通知，精确闹钟调度，重启后自动恢复
+- 新增每日激励语：网络获取 + 当天缓存 + 离线兜底
+- 新增亮色 / 暗色主题切换并记忆
+- 新增今日待办聚焦区、庆祝卡片、完成进度环形动画、列表增删动画
+- 完善截止时间校验（不允许早于当前时间）与快捷新增默认时间（22:00 后顺延至次日）
+
 **v1.3.0**
-- 新增任务删除：详情页删除按钮 + 二次确认弹窗
-- 新增本地持久化（`shared_preferences`），冷启动保留任务与完成状态
-- 修复详情页「截止时间」在窄屏折行的问题
+- 新增任务删除与二次确认，`shared_preferences` 本地持久化
+- 修复详情页截止时间在窄屏折行的问题
 
 **v1.2.0**
-- 新增 Flutter 版实现，可在 Android 真机安装运行
-- 输出 release APK，补齐真机截图与安装说明
+- 首个 Flutter Android 版本，输出 release APK 与真机截图
 
 **v1.1.0**
-- 新增截止日期选择，支持任意日期 + 时间
-- 首页日期随系统每天自动更新
-- 排序改为「截止时间 + 重要度」双权重
-- 移除首页「今日截止」标题
-
-**v1.0.0**
-- 首页任务列表、快速新增、三段筛选、完成进度
-- 新增待办页、任务详情页
-- Hero / AnimatedSwitcher / 隐式动画
+- 截止日期支持任意日期，排序改为「截止时间 + 重要度」双权重
 
 ---
 
 <div align="center">
-<sub>移动开发课程原型练习 · 使用 TRAE 完成设计与实现 · 仅用于学习交流</sub>
+<sub>移动开发课程期末作业 · 仅用于学习交流</sub>
 </div>
