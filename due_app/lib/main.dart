@@ -17,7 +17,7 @@ Future<void> main() async {
   if ((prefs.getString('due-locale') ?? 'zh') == 'vi') {
     DueApp.localeNotifier.value = const Locale('vi', 'VN');
   }
-  final tasks = await loadTasks() ?? seedTasks();
+  final tasks = await loadTasks() ?? <Task>[];
   categoriesNotifier.value = await loadCategories();
   await initNotifications();
   await rescheduleAllReminders(tasks);
@@ -617,59 +617,6 @@ Future<void> saveTasks(List<Task> tasks) async {
     _storageKey,
     jsonEncode(tasks.map((t) => t.toJson()).toList()),
   );
-}
-
-List<Task> seedTasks() {
-  final now = DateTime.now();
-  DateTime at(int dayOffset, int hour, int minute) =>
-      DateTime(now.year, now.month, now.day + dayOffset, hour, minute);
-
-  return [
-    Task(
-        id: 't1',
-        name: '提交 Flutter 动画作业',
-        due: at(0, 23, 0),
-        importance: Importance.extreme,
-        remind: true,
-        categoryId: 'study',
-        done: true),
-    Task(
-        id: 't2',
-        name: '完成移动开发课程实验报告',
-        due: at(0, 22, 0),
-        importance: Importance.extreme,
-        remind: true,
-        categoryId: 'study'),
-    Task(
-        id: 't3',
-        name: '背 30 个英语单词',
-        due: at(0, 21, 0),
-        importance: Importance.normal,
-        remind: false,
-        categoryId: 'study'),
-    Task(
-        id: 't4',
-        name: '给妈妈打电话',
-        due: at(0, 20, 0),
-        importance: Importance.normal,
-        remind: false,
-        categoryId: 'life',
-        done: true),
-    Task(
-        id: 't5',
-        name: '跑步 3 公里',
-        due: at(0, 19, 30),
-        importance: Importance.normal,
-        remind: false,
-        categoryId: 'sport'),
-    Task(
-        id: 't6',
-        name: '交社团活动报名表',
-        due: at(1, 12, 0),
-        importance: Importance.extreme,
-        remind: true,
-        categoryId: 'life'),
-  ];
 }
 
 /* ------------------------------ 本地化 ------------------------------ */
@@ -2143,6 +2090,9 @@ class _HomePageState extends State<HomePage> {
     });
     final urgent = allTodo.take(2).toList();
 
+    if (_tasks.isEmpty) {
+      return _emptyFocusCard(scheme);
+    }
     if (allTodo.isEmpty) {
       return _celebrateCard(scheme);
     }
@@ -2198,6 +2148,39 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
       ],
+    );
+  }
+
+  Widget _emptyFocusCard(ColorScheme scheme) {
+    final t = AppLocalizations.of(context);
+    return Material(
+      color: scheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: _openAdd,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Icon(Icons.playlist_add, size: 26, color: scheme.primary),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  t?.tr('focus_none') ?? '还没有任务，点 + 添加',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: scheme.onSurface,
+                  ),
+                ),
+              ),
+              Icon(Icons.chevron_right,
+                  size: 18, color: scheme.onSurfaceVariant),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

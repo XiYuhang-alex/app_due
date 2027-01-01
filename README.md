@@ -8,7 +8,7 @@
 
 一款把「截止时间」放在第一位的 Material 3 待办清单 App
 
-`Flutter` · `Material 3` · `Android 7.0+` · `v2.0.0`
+`Flutter` · `Material 3` · `Android 7.0+` · `v2.0.1`
 
 [下载安装](#-下载安装) · [核心功能](#-核心功能) · [界面预览](#-界面预览) · [技术实现](#-技术实现)
 
@@ -71,15 +71,15 @@ App 全程无需账号、无需联网即可使用：任务保存在手机本地�
 
 **手机扫码即可下载安装**
 
-或直接打开：[Due-v2.0.0.apk（GitHub Release）](https://github.com/XiYuhang-alex/app_due/releases/latest/download/Due-v2.0.0.apk)
+或直接打开：[Due-v2.0.1.apk（GitHub Release）](https://github.com/XiYuhang-alex/app_due/releases/latest/download/Due-v2.0.1.apk)
 
-国内网络访问 GitHub 较慢时，可用加速地址：[Due-v2.0.0.apk（加速下载）](https://ghproxy.net/https://github.com/XiYuhang-alex/app_due/releases/latest/download/Due-v2.0.0.apk)
+国内网络访问 GitHub 较慢时，可用加速地址：[Due-v2.0.1.apk（加速下载）](https://ghproxy.net/https://github.com/XiYuhang-alex/app_due/releases/latest/download/Due-v2.0.1.apk)
 
 </div>
 
 | 项目 | 说明 |
 |---|---|
-| 版本 | `v2.0.0`（versionCode 4） |
+| 版本 | `v2.0.1`（versionCode 5） |
 | 大小 | 约 56 MB（含 arm64 / arm / x64，通用包） |
 | 包名 | `com.xiyuhang.due_app` |
 | 系统要求 | Android 7.0（API 24）及以上 |
@@ -90,7 +90,7 @@ App 全程无需账号、无需联网即可使用：任务保存在手机本地�
 1. 手机浏览器 / 微信扫一扫打开下载链接，等待 APK 下载完成；
 2. 点击安装，如提示「未知来源应用」请在系统设置中允许当前浏览器安装应用；
 3. 首次启动会申请通知权限，允许后才能在截止前 30 分钟收到提醒；
-4. 电脑端也可直接 `adb install -r Due-v2.0.0.apk`。
+4. 电脑端也可直接 `adb install -r Due-v2.0.1.apk`。
 
 ---
 
@@ -152,7 +152,11 @@ app_due/
 
 ## 🗓 版本记录
 
-**v2.0.0** — 期末版本
+**v2.0.1** — 期末版本
+- 全新安装不再内置示例任务：首次启动为空列表，并显示「还没有待办，点击右下角 + 新增」引导卡片
+- 其余功能与 v2.0.0 一致
+
+**v2.0.0**
 - 新增中 / 越双语：全量文案、日期、日期选择器、通知内容本地化，支持应用内切换与记忆
 - 新增本地提醒：截止前 30 分钟通知，精确闹钟调度，重启后自动恢复
 - 新增每日激励语：网络获取 + 当天缓存 + 离线兜底
