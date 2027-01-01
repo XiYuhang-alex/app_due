@@ -73,6 +73,8 @@ App 全程无需账号、无需联网即可使用：任务保存在手机本地�
 
 或直接打开：[Due-v2.0.0.apk（GitHub Release）](https://github.com/XiYuhang-alex/app_due/releases/latest/download/Due-v2.0.0.apk)
 
+国内网络访问 GitHub 较慢时，可用加速地址：[Due-v2.0.0.apk（加速下载）](https://ghproxy.net/https://github.com/XiYuhang-alex/app_due/releases/latest/download/Due-v2.0.0.apk)
+
 </div>
 
 | 项目 | 说明 |
@@ -96,7 +98,7 @@ App 全程无需账号、无需联网即可使用：任务保存在手机本地�
 
 | 项目 | 选型 |
 |---|---|
-| 框架 | Flutter 3（Dart 3），单文件 `lib/main.dart` 约 2700 行 |
+| 框架 | Flutter 3（Dart 3），单文件 `lib/main.dart` 约 3000 行 |
 | 设计规范 | Material 3（`ColorScheme.fromSeed(#6750A4)`、M3 默认圆角与字体层级） |
 | 国际化 | 自建 `AppLocalizations` + `AppLocalizationsDelegate`，内置 `zh` / `vi` 两套字典，运行期按 `Locale` 取词 |
 | 本地存储 | `shared_preferences`：任务 `due.tasks.v1`、分类 `due.categories.v1`、语言 `due-locale`、主题 `due-theme`、每日激励语缓存 `due-quote-<lang>-<date>` |
